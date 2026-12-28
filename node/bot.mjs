@@ -31,9 +31,9 @@ const COINS = [
 const RACE_END = Date.parse('2027-01-04T21:54:00Z');
 const STOP_BUYING = Date.parse('2027-01-04T10:00:00Z');
 const FLATTEN_FROM = Date.parse('2027-01-04T19:54:00Z');
-const BAND = 0.009;          // rebalance when drift exceeds 0.9% of equity
+const BAND = 0.006;          // rebalance when drift exceeds 0.6% of equity
 const MIN_TRADE_USD = 220;   // ignore dust rebalances
-const COOLDOWN_MS = 18 * 60 * 1000;
+const COOLDOWN_MS = 12 * 60 * 1000;
 
 function stamp() {
   return new Date().toISOString();
