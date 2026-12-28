@@ -126,7 +126,13 @@ function targetWeight(picture, now) {
   const dayAgo = closes[Math.max(0, closes.length - 25)];
   const dayMove = price / dayAgo - 1;
   const trendUp = fast > slow && price > slow;
-  if (!trendUp && dayMove < 0.004) return 0;
+  if (!trendUp && dayMove < 0.004) {
+    // Spot cannot short, so a downtrend means near-flat — but a small
+    // early-week stake still applies, otherwise a falling tape all week
+    // would leave the entry with no fills at all. It fades out two days
+    // before the deadline like the main floor below.
+    return now < RACE_END - 48 * 3600 * 1000 ? 0.012 : 0;
+  }
   const vol = hourlyVol(closes);
   let weight = 0.055 * Math.min(1.5, Math.max(0.45, 0.006 / vol));
   if (dayMove > 0.02) weight *= 1.2;
